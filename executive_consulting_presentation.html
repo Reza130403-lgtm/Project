@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F&B Expansion Feasibility Analysis | Strategic Analytics</title>
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --card: #141414;
+            --accent: #deff9a;
+            --text: #ffffff;
+            --text-dim: #a0a0a0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: var(--bg); font-family: 'Inter', -apple-system, sans-serif; color: var(--text); overflow: hidden; }
+        
+        .slides-wrapper { width: 100vw; height: 100vh; position: relative; }
+        .slide { 
+            position: absolute; width: 100%; height: 100%; 
+            padding: 80px; display: flex; flex-direction: column; 
+            opacity: 0; visibility: hidden; transition: opacity 0.6s ease;
+        }
+        .slide.active { opacity: 1; visibility: visible; }
+
+        h1 { font-size: 3rem; color: var(--accent); margin-bottom: 1rem; }
+        h2 { font-size: 2rem; margin-bottom: 2rem; border-left: 4px solid var(--accent); padding-left: 20px; }
+        p { color: var(--text-dim); font-size: 1.2rem; line-height: 1.6; }
+        
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; margin-top: 2rem; }
+        .card { background: var(--card); padding: 30px; border-radius: 12px; border: 1px solid #222; }
+        .accent-text { color: var(--accent); font-weight: bold; }
+        
+        .nav-controls { position: absolute; bottom: 30px; right: 80px; display: flex; gap: 15px; }
+        button { background: #222; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 5px; }
+        button:hover { background: var(--accent); color: black; }
+    </style>
+</head>
+<body>
+
+<div class="slides-wrapper" id="presentation">
+    <!-- Slide 1: Cover -->
+    <div class="slide active">
+        <h1>F&B Expansion Feasibility Analysis</h1>
+        <p>Strategic Business & Location Analytics</p>
+        <div style="margin-top: auto;">
+            <p><strong>Reza Pahlepi</strong></p>
+            <p style="font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; margin-top: 10px;">Confidential Business Case Study</p>
+        </div>
+    </div>
+
+    <!-- Slide 2: Business Background -->
+    <div class="slide">
+        <h2>Business Background</h2>
+        <p>Expansion of beverage outlets across Bengkulu Province requiring structured analytical evaluation for strategic feasibility.</p>
+        <div class="grid">
+            <div class="card"><h3>Key Challenges</h3>
+                <p>• Market potential identification<br>• Competitor saturation mitigation<br>• Commercial activity alignment</p>
+            </div>
+            <div class="card" style="background: var(--accent); color: black;"><h3>Objective</h3>
+                <p>Support data-driven expansion decisions through evidence-based site selection.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Prioritization -->
+    <div class="slide">
+        <h2>Expansion Recommendation Summary</h2>
+        <div class="grid">
+            <div class="card">
+                <h1 class="accent-text">8</h1>
+                <p>Total Recommended Locations</p>
+            </div>
+            <div class="card">
+                <h1 class="accent-text">5</h1>
+                <p>Selected for Consideration</p>
+            </div>
+        </div>
+        <p style="margin-top: 30px; font-style: italic;">"Several recommended locations were selected by the business owner for actual branch implementation."</p>
+    </div>
+
+    <!-- Slide 9: Business Impact -->
+    <div class="slide">
+        <h2>Business Impact</h2>
+        <p>Enabling a shift from subjective selection to a data-backed expansion strategy.</p>
+        <div class="card" style="margin-top: 30px;">
+            <p class="accent-text" style="font-size: 1.5rem;">"5 out of 8 recommended locations were selected for expansion consideration."</p>
+            <p style="margin-top: 20px;">• Reduced subjective risk<br>• Improved evaluation consistency<br>• Scalable expansion framework</p>
+        </div>
+    </div>
+</div>
+
+<div class="nav-controls">
+    <button onclick="prevSlide()">Previous</button>
+    <button onclick="nextSlide()">Next</button>
+</div>
+
+<script>
+    let current = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function showSlide(n) {
+        slides.forEach(s => s.classList.remove('active'));
+        current = (n + slides.length) % slides.length;
+        slides[current].classList.add('active');
+    }
+
+    const nextSlide = () => showSlide(current + 1);
+    const prevSlide = () => showSlide(current - 1);
+
+    document.addEventListener('keydown', (e) => {
+        if(e.key === 'ArrowRight') nextSlide();
+        if(e.key === 'ArrowLeft') prevSlide();
+    });
+</script>
+</body>
+</html>
